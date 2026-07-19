@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Hazel/Hazel.vcxproj" Id="89d25469-2d17-422d-8268-20b9220aabe7">
+    <BuildType Project="Debug" />
+  </Project>
+  <Project Path="Sandbox/Sandbox.vcxproj" Id="e1c222b8-20a2-4bac-b9b2-2f0ebd42599d">
+    <BuildType Project="Debug" />
+  </Project>
+
+</Solution>
