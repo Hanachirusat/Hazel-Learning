@@ -47,6 +47,8 @@ project "Hazel"
 
         postbuildcommands
         {
+            -- {MKDIR} is a Premake command token; .. is Lua's string concatenation operator.
+            ("{MKDIR} ../bin/" .. outputDir .. "/Sandbox"),
             ("{COPY} %{cfg.buildtarget.relpath} ../bin/" .. outputDir .. "/Sandbox")
         }
 
