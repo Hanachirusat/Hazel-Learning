@@ -1,5 +1,8 @@
 #include "Application.h"
 
+#include "Hazel/Events/ApplicationEvent.h"
+#include "Hazel/Log.h"
+
 namespace Hazel
 {
 	Application::Application()
@@ -12,6 +15,16 @@ namespace Hazel
 
 	void Application::Run()
 	{
+		WindowResizeEvent e(1280, 720);
+		if (e.IsInCategory(EventCategoryApplication))
+		{
+			HZ_TRACE("{}", fmt::streamed(e));
+		}
+		if (e.IsInCategory(EventCategoryInput))
+		{
+			HZ_TRACE("{}", fmt::streamed(e));
+		}
+
 		while (true)
 		{
 

@@ -38,3 +38,33 @@
 - Premake Visual Studio 2026 工程生成成功。
 - Debug x64 编译成功，生成 `Hazel.dll` 和 `Sandbox.exe`。
 - Sandbox 启动后成功输出 Hazel 核心日志和客户端日志。
+
+## v0.2.0 - 事件系统基础版本
+
+- 日期：2026-07-29
+- 分支：`master`
+- 上一提交：`f38ec2f`
+- Tag：`v0.2.0`
+
+### 当前版本主要功能
+
+- 定义事件类型、事件分类和事件基类，支持运行时查询事件类型及所属分类。
+- 提供 `EventDispatcher`，根据具体事件的静态类型分发事件并记录处理状态。
+- 实现窗口、应用、键盘和鼠标相关的基础事件类型。
+- 支持通过流输出运算符输出事件的字符串描述。
+- 在应用运行阶段验证窗口尺寸事件的分类和日志输出。
+
+### 相对上一次提交的变化
+
+- 新增 `Hazel/Events` 目录及事件系统头文件。
+- 在核心定义中增加 `BIT` 宏，用于生成事件分类位标志。
+- 为事件日志输出引入 `spdlog/fmt/ostr.h`，并使用 `fmt::streamed` 适配当前 fmt 版本。
+- 在 Premake 配置中增加 Hazel 源码包含目录，并重新生成 Visual Studio 工程文件。
+
+### 验证结果
+
+- Premake Visual Studio 2026 工程生成成功。
+- Debug x64 编译成功，生成 `Hazel.dll` 和 `Sandbox.exe`。
+- Sandbox 成功输出 `WindowResizeEvent: 1280, 720`。
+- `EventDispatcher` 类型匹配、处理状态和事件分类测试通过。
+- 全部新增事件类型的构造与字符串输出冒烟测试通过。
