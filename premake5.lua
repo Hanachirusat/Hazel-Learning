@@ -25,6 +25,8 @@ project "Hazel"
 
     includedirs
     {
+        -- %{prj.name} is a Premake token; this adds Hazel/src as an include root.
+        "%{prj.name}/src",
         "%{prj.name}/vendor/spdlog/include"
     }
 
