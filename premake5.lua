@@ -17,6 +17,11 @@ project "Hazel"
     targetdir ("bin/" .. outputDir .. "/%{prj.name}")
     objdir ("bin-int/" .. outputDir .. "/%{prj.name}")
 
+    -- Premake allows parentheses to be omitted for one string argument; pchheader names the included PCH header.
+    pchheader "hzpch.h"
+    -- pchsource uses a workspace-relative path and marks the source file that creates the PCH.
+    pchsource "Hazel/src/hzpch.cpp"
+
     files
     {
         "%{prj.name}/src/**.h",

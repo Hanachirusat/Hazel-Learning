@@ -68,3 +68,33 @@
 - Sandbox 成功输出 `WindowResizeEvent: 1280, 720`。
 - `EventDispatcher` 类型匹配、处理状态和事件分类测试通过。
 - 全部新增事件类型的构造与字符串输出冒烟测试通过。
+
+## v0.3.0 - 预编译头基础版本
+
+- 日期：2026-08-03
+- 分支：`master`
+- 上一提交：`cc4f19c`
+- Tag：`v0.3.0`
+
+### 当前版本主要功能
+
+- Hazel 使用 `hzpch.h` 集中包含常用标准库头文件和 Windows 平台头文件。
+- `hzpch.cpp` 负责创建预编译头，其他 Hazel 源文件复用生成的 PCH。
+- Premake 为 Debug、Release 和 Dist 配置预编译头创建与使用规则。
+- 公开事件头文件保留自身依赖，可以被不使用 Hazel PCH 的客户端独立包含。
+
+### 相对上一次提交的变化
+
+- 填充 `hzpch.h` 和 `hzpch.cpp`。
+- 在 `Application.cpp` 和 `Log.cpp` 首行包含 `hzpch.h`。
+- 在 `premake5.lua` 中增加 `pchheader` 和 `pchsource` 配置及语法说明。
+- 通过 Premake 重新生成 Hazel Visual Studio 工程文件。
+
+### 验证结果
+
+- Premake Visual Studio 2026 工程生成成功。
+- Debug x64 完整 Rebuild 成功，0 个错误。
+- 编译参数确认 `hzpch.cpp` 使用 `/Yc` 创建 PCH，其他 Hazel 源文件使用 `/Yu`。
+- 成功生成 `Hazel.pch`、`Hazel.dll` 和 `Sandbox.exe`。
+- Sandbox 启动后日志和窗口尺寸事件输出正常。
+- 保留教程现阶段已有的 `C4251` DLL 接口警告。
